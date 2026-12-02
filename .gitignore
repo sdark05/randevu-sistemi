@@ -1,0 +1,23 @@
+# Bağımlılıklar
+node_modules/
+client/node_modules/
+
+# Derlenmiş arayüz (Render'da "npm run build" ile üretilir)
+client/dist/
+
+# Yerel veritabanı ve log dosyaları
+data/
+logs/
+*.db
+*.db-journal
+
+# Ortam değişkenleri (gizli bilgiler)
+.env
+.env.*
+!.env.example
+
+# İşletim sistemi / editör
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

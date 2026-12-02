@@ -1,0 +1,28 @@
+# Render "Blueprint" dosyası: Render panelinde New > Blueprint ile bu repoyu seçerek
+# servisi tek adımda oluşturabilirsiniz. Elle kurulum adımları README'de.
+services:
+  - type: web
+    name: randevu-sistemi
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEMO_MODE
+        value: "true"
+      - key: BUSINESS_TIMEZONE
+        value: Europe/Istanbul
+      # Demo işletme türü: kuafor | dis | spor | fizyo
+      - key: SEED_PROFILE
+        value: kuafor
+      # Kalıcı veri için Turso bilgilerini Render panelinden girin.
+      # Boş bırakılırsa veriler her yeniden başlatmada sıfırlanır (demo için uygundur).
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false

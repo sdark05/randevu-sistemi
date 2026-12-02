@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-ink: #172033;
+  --color-muted: #5b6578;
+  --color-paper: #eef1f5;
+  --color-line: #d8dee8;
+
+  --color-navy: #1b2a4a;
+  --color-navy-2: #26395f;
+
+  --color-marigold: #f4b23e;
+  --color-marigold-soft: #fdf0d5;
+
+  --color-teal: #1c7d66;
+  --color-teal-soft: #dcefe9;
+
+  --color-coral: #c0453b;
+  --color-coral-soft: #f8e0dc;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Saatler ve tarihler hizalı dursun diye sabit genişlikli rakamlar */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-marigold);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Yatay kaydırılan gün şeridinde kaydırma çubuğunu gizle */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Onaylanan randevu kartı için tek seferlik giriş animasyonu */
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.stamp-in {
+  animation: stamp-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
