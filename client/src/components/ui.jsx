@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { useConfig } from '../context/ConfigContext.jsx';
 import { useLang } from '../context/LangContext.jsx';
 
 // Uygulama genelinde kullanılan küçük arayüz parçaları.
@@ -240,5 +241,28 @@ export function ConfirmDialog({ open, title, body, confirmLabel, cancelLabel, on
     >
       <p className="text-[15px] leading-relaxed text-muted">{body}</p>
     </Modal>
+  );
+}
+
+/**
+ * Demo modunda formların üstünde gösterilen uyarı: ziyaretçilerin gerçek kişisel
+ * veya sağlık bilgisi girmemesi için (KVKK). DEMO_MODE=false iken görünmez.
+ */
+export function DemoNotice({ className = '' }) {
+  const { t } = useLang();
+  const { demoMode } = useConfig();
+  if (!demoMode) return null;
+  return (
+    <div
+      role="note"
+      className={`flex gap-3 rounded-xl border border-[#efd39a] bg-marigold-soft px-4 py-3 text-sm leading-relaxed text-[#6b4700] ${className}`}
+    >
+      <svg viewBox="0 0 20 20" className="mt-0.5 h-4 w-4 shrink-0" fill="currentColor" aria-hidden="true">
+        <path d="M10 1.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Zm0 4a1 1 0 0 1 1 1v4a1 1 0 1 1-2 0v-4a1 1 0 0 1 1-1Zm0 9.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z" />
+      </svg>
+      <p>
+        <strong className="font-semibold">{t('common.demoNoticeTitle')}</strong> {t('common.demoNotice')}
+      </p>
+    </div>
   );
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Button, Field, inputClass } from '../components/ui.jsx';
+import { Button, DemoNotice, Field, inputClass } from '../components/ui.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useConfig } from '../context/ConfigContext.jsx';
 import { useLang } from '../context/LangContext.jsx';
@@ -165,6 +165,7 @@ export function Register() {
 
   return (
     <AuthLayout title={t('auth.registerTitle')} lead={t('auth.registerLead')}>
+      <DemoNotice className="mb-6" />
       <form className="space-y-4" onSubmit={handleSubmit}>
         <Field label={t('auth.name')}>
           {(props) => (

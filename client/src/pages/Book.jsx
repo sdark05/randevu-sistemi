@@ -3,7 +3,7 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { DayStrip, ServiceMenu, SlotGrid } from '../components/booking.jsx';
 import Ticket from '../components/Ticket.jsx';
-import { Button, ErrorState, Field, Spinner, inputClass } from '../components/ui.jsx';
+import { Button, DemoNotice, ErrorState, Field, Spinner, inputClass } from '../components/ui.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useConfig } from '../context/ConfigContext.jsx';
 import { useLang } from '../context/LangContext.jsx';
@@ -238,6 +238,7 @@ export default function Book() {
             {service && selectedSlot && (
               user ? (
                 <form onSubmit={handleConfirm} className="mt-5 space-y-4">
+                  <DemoNotice />
                   <Field label={t('book.phone')} hint={t('book.phoneHint')}>
                     {(props) => (
                       <input
