@@ -17,7 +17,7 @@ services:
         value: "true"
       - key: BUSINESS_TIMEZONE
         value: Europe/Istanbul
-      # Demo işletme türü: kuafor | dis | spor | fizyo
+      # Demo işletme türü: kuafor | dis | spor | fizyo | diyetisyen
       - key: SEED_PROFILE
         value: kuafor
       # Kalıcı veri için Turso bilgilerini Render panelinden girin.

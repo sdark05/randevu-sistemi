@@ -22,6 +22,7 @@ export async function health(req, res) {
 export function publicConfig(req, res) {
   const data = {
     businessName: config.businessName,
+    defaultLang: config.defaultLang,
     timezone: config.timezone,
     today: nowInTz(config.timezone).date,
     currency: config.currency,

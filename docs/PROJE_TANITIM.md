@@ -13,7 +13,7 @@ randevularını telefon ve mesaj trafiği olmadan yönetebileceği bir **REST AP
 web arayüzü geliştirmek.
 
 Sistem sektörden bağımsızdır; işletme adı, hizmetler ve çalışma saatleri ayarlardan ve yönetim
-panelinden belirlenir. Demo için kuaför, diş kliniği, spor stüdyosu ve fizyoterapi olmak üzere 4 hazır
+panelinden belirlenir. Demo için kuaför, diş kliniği, spor stüdyosu, fizyoterapi ve diyetisyen olmak üzere 5 hazır
 örnek veri profili bulunur (`SEED_PROFILE`).
 
 Yönergedeki görev yönetimi senaryosu, aynı mantıkla **randevu yönetimine** uyarlanmıştır:
@@ -134,4 +134,4 @@ Ayrıntılı istek/yanıt örnekleri: [API.md](API.md)
 
 - **Postman:** `docs/postman/Randevu-Sistemi.postman_collection.json` — 33 istek, 47 otomatik kontrol.
   CRUD testlerinin ekran görüntüleri `docs/screenshots/postman/` klasöründedir.
-- **Otomatik testler:** `npm test` — 40 test, geçici bir veritabanında çalışır.
+- **Otomatik testler:** `npm test` — 42 test, geçici bir veritabanında çalışır.

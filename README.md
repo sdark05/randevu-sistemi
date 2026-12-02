@@ -1,6 +1,6 @@
 # Randevu Sistemi
 
-Randevuyla çalışan küçük işletmeler (kuaför, diş kliniği, fizyoterapist, spor stüdyosu, danışman vb.)
+Randevuyla çalışan küçük işletmeler (kuaför, diş kliniği, diyetisyen, fizyoterapist, spor stüdyosu vb.)
 için **online randevu sistemi**.
 Müşteri hizmeti seçer, boş saatleri görür ve randevusunu alır; işletme sahibi yönetim panelinden
 randevuları onaylar, hizmetleri ve çalışma saatlerini yönetir.
@@ -9,8 +9,6 @@ Backend **Node.js + Express** ile yazılmış bir **REST API**'dir; arayüz **Re
 
 > Node.js ile Backend Programlama eğitimi bitirme projesi (TaskFlow yönergesi). Yönergedeki "görev"
 > kaynağı bu projede **randevu** olarak uygulanmıştır. Uygunluk tablosu aşağıda.
-
-🔗 **Canlı demo:** _(Render adresinizi buraya ekleyin)_ · Demo hesapları giriş ekranında yazar.
 
 ![Ana sayfa](docs/screenshots/ui/01-ana-sayfa.png)
 
@@ -64,7 +62,7 @@ Backend **Node.js + Express** ile yazılmış bir **REST API**'dir; arayüz **Re
 ## Farklı işletmeler için kullanım
 
 Sistem belirli bir sektöre bağlı değildir: işletme adı, hizmetler, süreler, fiyatlar ve çalışma saatleri
-tamamen ayarlardan ve yönetim panelinden belirlenir. Demo için 4 hazır örnek veri profili vardır;
+tamamen ayarlardan ve yönetim panelinden belirlenir. Demo için 5 hazır örnek veri profili vardır;
 `SEED_PROFILE` değişkeniyle seçilir (yalnızca veritabanı ilk kez oluşturulurken yüklenir):
 
 | `SEED_PROFILE` | Örnek işletme | Örnek hizmetler |
@@ -73,8 +71,9 @@ tamamen ayarlardan ve yönetim panelinden belirlenir. Demo için 4 hazır örnek
 | `dis` | Nova Diş Kliniği | Muayene, diş taşı temizliği, dolgu, beyazlatma, kanal tedavisi |
 | `spor` | Atlas Fitness Stüdyo | Kişisel antrenman, deneme antrenmanı, pilates reformer, vücut analizi |
 | `fizyo` | Denge Fizyoterapi | İlk değerlendirme, fizyoterapi seansı, manuel terapi, kinesio bantlama |
+| `diyetisyen` | Yeşil Tabak Beslenme Danışmanlığı | İlk görüşme ve analiz, kontrol görüşmesi, online görüşme, vücut analizi |
 
-İngilizce takma adlar da çalışır: `barber`, `dental`, `gym`, `physio`. `SEED_LANG=en` ile örnek veriler
+İngilizce takma adlar da çalışır: `barber`, `dental`, `gym`, `physio`, `dietitian`. `SEED_LANG=en` ile örnek veriler
 İngilizce yüklenir.
 
 En kolay yol (Windows dahil): proje klasöründe `.env` dosyası oluşturup içine yazmak:
@@ -87,9 +86,11 @@ Ardından `npm run seed:reset` (tüm veriler silinir, seçilen profilin örnek v
 `npm start`. Render'da ise `SEED_PROFILE` ortam değişkenini panelden girmeniz yeterlidir; aynı repodan
 farklı profillerle birden çok demo yayınlayabilirsiniz.
 
-| Diş kliniği | Spor stüdyosu | Fizyoterapi |
-| --- | --- | --- |
-| ![Diş kliniği](docs/screenshots/ui/10-dis-klinigi.png) | ![Spor stüdyosu](docs/screenshots/ui/11-spor-salonu.png) | ![Fizyoterapi](docs/screenshots/ui/12-fizyoterapi.png) |
+| Diş kliniği | Spor stüdyosu |
+| --- | --- |
+| ![Diş kliniği](docs/screenshots/ui/10-dis-klinigi.png) | ![Spor stüdyosu](docs/screenshots/ui/11-spor-salonu.png) |
+| **Fizyoterapi** | **Diyetisyen** |
+| ![Fizyoterapi](docs/screenshots/ui/12-fizyoterapi.png) | ![Diyetisyen](docs/screenshots/ui/13-diyetisyen.png) |
 
 **Kimler için uygun?** Aynı anda tek kişiye hizmet veren işletmeler: diyetisyen, psikolog,
 fizyoterapist, tek hekimli diş kliniği, kişisel antrenör, özel ders, danışmanlık, fotoğrafçı vb.
@@ -167,8 +168,9 @@ Hepsi isteğe bağlıdır. `.env.example` dosyasını `.env` olarak kopyalayıp 
 | `MAX_ACTIVE_PER_CUSTOMER` | `5` | Bir müşterinin aynı anda aktif randevu sayısı |
 | `AUTO_CONFIRM` | `false` | `true` ise müşteri randevuları otomatik onaylanır |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | `admin@demo.com` / `admin123` | İlk yönetici hesabı |
-| `SEED_PROFILE` | `kuafor` | Örnek veri profili: `kuafor`, `dis`, `spor`, `fizyo` |
+| `SEED_PROFILE` | `kuafor` | Örnek veri profili: `kuafor`, `dis`, `spor`, `fizyo`, `diyetisyen` |
 | `SEED_LANG` | `tr` | Örnek verilerin dili (`tr` / `en`) |
+| `DEFAULT_LANG` | `SEED_LANG` ile aynı | Arayüzün açılış dili (`tr` / `en`). Ziyaretçi TR/EN düğmesiyle değiştirebilir |
 | `DEMO_MODE` | geliştirmede `true` | Giriş ekranında demo hesapları gösterir |
 | `LOG_TO_FILE` | `true` | İstek loglarını `logs/requests.log` dosyasına da yazar |
 
@@ -241,9 +243,9 @@ Raporlar → Hata senaryoları (400, 401, 403, 404, 409) → Temizlik. Her iste�
 npm test
 ```
 
-40 test geçici bir veritabanında çalışır (gerçek verilere dokunmaz): kimlik doğrulama,
+42 test geçici bir veritabanında çalışır (gerçek verilere dokunmaz): kimlik doğrulama,
 hizmet ve randevu CRUD işlemleri, çakışma, çalışma saati dışı, geçmiş tarih, yetki kontrolleri,
-filtreleme, arama, raporlar ve 4 örnek veri profilinin tutarlılığı.
+filtreleme, arama, raporlar ve 5 örnek veri profilinin tutarlılığı.
 
 ## Proje yapısı
 
@@ -325,8 +327,8 @@ randevu-sistemi/
 ## English summary
 
 **Appointment Booking System** — a full-stack booking app for small service businesses (barbers,
-dental clinics, physiotherapists, fitness studios, consultants). Switch the demo between four business
-types with one setting: `SEED_PROFILE=barber | dental | gym | physio`.
+dental clinics, dietitians, physiotherapists, fitness studios). Switch the demo between five business
+types with one setting: `SEED_PROFILE=barber | dental | gym | physio | dietitian`.
 
 - **Customers** pick a service, see open time slots per day and book in a few taps; they can view and
   cancel their bookings. The UI is responsive and available in Turkish and English.
@@ -336,7 +338,7 @@ types with one setting: `SEED_PROFILE=barber | dental | gym | physio`.
 - **Backend:** Node.js + Express 5 REST API, JWT auth with roles, SQLite/Turso via `@libsql/client`,
   hand-written validation, logging and rate-limit middleware, double-booking protection inside a
   database transaction, business-timezone aware rules.
-- **Quality:** 40 automated tests (`npm test`) and a Postman collection with 33 requests and
+- **Quality:** 42 automated tests (`npm test`) and a Postman collection with 33 requests and
   47 assertions.
 
 ```bash

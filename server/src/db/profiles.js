@@ -1,6 +1,7 @@
 // Demo örnek veri profilleri. Sistem her işletmeye uygundur; bu profiller yalnızca
 // ilk çalıştırmada yüklenen örnek hizmetleri, çalışma saatlerini ve randevuları belirler.
-// Seçim: SEED_PROFILE=kuafor | dis | spor | fizyo   (İngilizce: barber | dental | gym | physio)
+// Seçim: SEED_PROFILE=kuafor | dis | spor | fizyo | diyetisyen
+//        (İngilizce: barber | dental | gym | physio | dietitian)
 
 // [müşteri, hizmet sırası, gün, saat, durum, not anahtarı]
 // gün: past2 = 2 açık gün önce, past1 = 1 açık gün önce, next1/next2/next3 = sonraki açık günler
@@ -199,6 +200,54 @@ PROFILES.fizyo = {
   ],
 };
 
+PROFILES.diyetisyen = {
+  hours: [
+    { day: 0, open: false, from: '10:00', to: '15:00' },
+    { day: 1, open: true, from: '09:00', to: '18:00' },
+    { day: 2, open: true, from: '09:00', to: '18:00' },
+    { day: 3, open: true, from: '09:00', to: '18:00' },
+    { day: 4, open: true, from: '09:00', to: '18:00' },
+    { day: 5, open: true, from: '09:00', to: '18:00' },
+    { day: 6, open: true, from: '10:00', to: '15:00' },
+  ],
+  tr: {
+    businessName: 'Yeşil Tabak Beslenme Danışmanlığı',
+    services: [
+      ['İlk Görüşme ve Analiz', 'Beslenme alışkanlıkları, hedefler ve kişiye özel plan.', 60, 1500],
+      ['Kontrol Görüşmesi', 'Haftalık takip, ölçüm ve liste güncellemesi.', 30, 750],
+      ['Online Görüşme', 'Görüntülü görüşme ile takip. Bağlantı randevudan önce gönderilir.', 30, 700],
+      ['Vücut Analizi', 'Yağ, kas ve su oranı ölçümü.', 20, 400],
+      ['Sporcu Beslenmesi', 'Antrenman ve yarış dönemine göre beslenme planı.', 45, 1400],
+      ['Çocuk ve Ergen Beslenmesi', 'Aile ile birlikte görüşme.', 45, 1200],
+    ],
+    notes: { a: 'Bu hafta tatildeydim, listeye tam uyamadım.', b: 'Online görüşme tercih ederim.' },
+  },
+  en: {
+    businessName: 'Green Plate Nutrition',
+    services: [
+      ['First Consultation', 'Eating habits, goals and a personal plan.', 60, 110],
+      ['Follow-up Visit', 'Weekly check-in, measurements and plan update.', 30, 55],
+      ['Online Consultation', 'Video call follow-up. The link is sent before the visit.', 30, 50],
+      ['Body Composition Analysis', 'Fat, muscle and water measurement.', 20, 30],
+      ['Sports Nutrition', 'Nutrition plan for training and race periods.', 45, 100],
+      ['Kids & Teens Nutrition', 'Consultation together with the family.', 45, 90],
+    ],
+    notes: { a: 'I was on holiday this week, couldn’t follow the plan fully.', b: 'I prefer an online consultation.' },
+  },
+  // Cumartesi 10:00-15:00 olduğu için tüm saatler bu aralıkta seçildi.
+  samples: [
+    ['demo', 0, 'past2', '10:00', 'completed', null],
+    ['w1', 1, 'past2', '11:30', 'completed', null],
+    ['w2', 3, 'past1', '10:30', 'completed', null],
+    ['w3', 4, 'past1', '13:00', 'cancelled', null],
+    ['w4', 1, 'next1', '10:00', 'confirmed', null],
+    ['demo', 1, 'next1', '11:00', 'pending', 'a'],
+    ['w1', 2, 'next1', '13:00', 'confirmed', 'b'],
+    ['w3', 0, 'next2', '10:30', 'confirmed', null],
+    ['demo', 3, 'next3', '12:00', 'pending', null],
+  ],
+};
+
 const ALIASES = {
   kuafor: 'kuafor',
   barber: 'kuafor',
@@ -209,6 +258,10 @@ const ALIASES = {
   fizyo: 'fizyo',
   fizyoterapi: 'fizyo',
   physio: 'fizyo',
+  diyetisyen: 'diyetisyen',
+  diyet: 'diyetisyen',
+  dietitian: 'diyetisyen',
+  nutrition: 'diyetisyen',
 };
 
 /** Geçersiz veya boş değerde varsayılan profil (kuafor) döner. */

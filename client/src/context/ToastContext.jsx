@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
+import { useLang } from './LangContext.jsx';
 
 // Ekranın altında kısa süreli bilgi mesajları.
 
@@ -11,6 +12,7 @@ const TONES = {
 };
 
 export function ToastProvider({ children }) {
+  const { t } = useLang();
   const [toasts, setToasts] = useState([]);
   const idRef = useRef(0);
 
@@ -55,7 +57,7 @@ export function ToastProvider({ children }) {
               type="button"
               onClick={() => dismiss(toast.id)}
               className="-mr-1 rounded px-1 opacity-70 hover:opacity-100"
-              aria-label="Kapat"
+              aria-label={t('common.close')}
             >
               ×
             </button>

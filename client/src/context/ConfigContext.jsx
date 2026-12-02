@@ -18,7 +18,7 @@ const FALLBACK = {
 };
 
 export function ConfigProvider({ children }) {
-  const { locale } = useLang();
+  const { locale, applyDefaultLang } = useLang();
   const [config, setConfig] = useState(null);
   const [error, setError] = useState(null);
 
@@ -27,10 +27,11 @@ export function ConfigProvider({ children }) {
     try {
       const { data } = await api('/config');
       setConfig({ ...FALLBACK, ...data });
+      applyDefaultLang(data.defaultLang);
     } catch (err) {
       setError(err);
     }
-  }, []);
+  }, [applyDefaultLang]);
 
   useEffect(() => {
     load();

@@ -70,6 +70,12 @@ describe('Sistem', () => {
     assert.equal(res.body.status, 'ok');
   });
 
+  test('GET /config varsayılan dili döner', async () => {
+    const res = await api('GET', '/config');
+    assert.equal(res.status, 200);
+    assert.equal(res.body.data.defaultLang, 'tr');
+  });
+
   test('bilinmeyen endpoint 404 döner', async () => {
     const res = await api('GET', '/yok-boyle-bir-sey');
     assert.equal(res.status, 404);
@@ -339,6 +345,7 @@ describe('Örnek veri profilleri', () => {
     assert.equal(resolveProfile('dental'), 'dis');
     assert.equal(resolveProfile('GYM'), 'spor');
     assert.equal(resolveProfile('physio'), 'fizyo');
+    assert.equal(resolveProfile('dietitian'), 'diyetisyen');
     assert.equal(resolveProfile('bilinmeyen'), 'kuafor');
   });
 

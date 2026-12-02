@@ -60,6 +60,8 @@ export const config = {
   demoMode: env.DEMO_MODE ? env.DEMO_MODE === 'true' : !isProd,
   seedLang,
   seedProfile,
+  // Arayüzün varsayılan dili. Ziyaretçi TR/EN düğmesiyle değiştirebilir.
+  defaultLang: ['tr', 'en'].includes(env.DEFAULT_LANG) ? env.DEFAULT_LANG : seedLang,
 
   admin: {
     name: env.ADMIN_NAME || (seedLang === 'en' ? 'Admin' : 'Yönetici'),
